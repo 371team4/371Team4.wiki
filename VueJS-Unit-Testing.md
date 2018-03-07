@@ -7,6 +7,7 @@ VueJS testing
 * Testing Data can be done by calling `vm.$data` not vm.<some_property>
 * Testing Computed props needs to be done in a `Vue.nextTick(() => {  })`
 * You will need to import the component under test 
+* **Use Mocks and props to test the components, DON't rely on the props in the component itself**
 * Skeleton for each test case should look something similar to this 
 ```
 import Vue from 'vue'
