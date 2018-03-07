@@ -48,7 +48,7 @@ describe('Array', function() {
     * Sinon for a later time
 * Mocha also has execution hooks
   * before, after, beforeEach, and afterEach
-  * Theses take a description and a callback 
+  * These take a description and a callback 
   * Before/after can be executed *ONCE* before/after describe/it
   * BeforeEach/AfterEach can be executed before/after *EACH* describe/it
 
