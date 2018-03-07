@@ -7,11 +7,12 @@ VueJS testing
 * You will need to import the component under test 
 ```
 <template>
-  <container>
+  <v-container>
     <v-btn
       :disabled="!isEnabled"
-      @click="fireEvent"/>
-  </container>
+      @click="fireEvent"
+      :label="label"/>
+  </v-container>
 </template>
 
 <script>
@@ -21,6 +22,16 @@ export default {
     isEnabled: {
       type: Boolean,
       default: true
+    }
+  },
+  data () {
+    return {
+      message: 'Hello'
+    }
+  },
+  computed: {
+    label () {
+      return this.message.concat(' World')
     }
   },
   methods: {
@@ -37,7 +48,7 @@ import Vue from 'vue'
 import sinon from 'sinon'
 import TestComponent from '@/components/TestComponent'
 
-describe('TestComponent.vue', function () {
+describe.only('TestComponent.vue', function () {
   let vm // the main component object
   const Constructor = Vue.extend(TestComponent) // reassignment of the extend function
   // the props object to be passed to the component
@@ -49,6 +60,35 @@ describe('TestComponent.vue', function () {
   beforeEach('Reset the component to pristine state', function () {
     // propsData is what to pass down for to the component
     vm = new Constructor({ propsData: props })
+  })
+
+  it('should have data with name message', function () {
+    // mounting the component instance will make it render out the HTML elements
+    vm.$mount()
+
+    expect(vm.$data).to.have.property('message', 'Hello')
+  })
+
+  it('should update the label of the button', function (done) {
+    // mounting the component instance will make it render out the HTML elements
+    vm.$mount()
+    // get the only button
+    const button = vm.$el.querySelector('button')
+    // check that the label on the button is Hello world
+    expect(button.getAttribute('label')).to.equal('Hello World')
+
+    // change the value of message
+    vm.$data.message = 'Bye'
+
+    // check that data was set correctly
+    expect(vm.$data).to.have.property('message', 'Bye')
+
+    // the computed property will get triggered on the nex tick
+    Vue.nextTick(() => {
+      expect(button.getAttribute('label')).to.equal('Bye World')
+      // must call done() to tell mocha we are done testing this aysnc statement
+      done()
+    })
   })
 
   it('should have one button on the page', function () {
