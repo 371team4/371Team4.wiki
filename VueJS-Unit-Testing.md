@@ -4,8 +4,38 @@ VueJS testing
 * You will need to import VueJS 
   * That is the only thing that will understand your component
   * For testing the store, you don't need to import Vue because you will be testing Javascript code
-* for testin
+* Testing Data can be done by calling `vm.$data` not vm.<some_property>
+* Testing Computed props needs to be done in a `Vue.nextTick(() => {  })`
 * You will need to import the component under test 
+* Skeleton for each test case should look something similar to this 
+```
+import Vue from 'vue'
+import sinon from 'sinon'
+import TestComponent from '@/components/TestComponent'
+
+describe.only('TestComponent.vue', function () {
+  let vm // the main component object
+  const Constructor = Vue.extend(TestComponent) // reassignment of the extend function
+  // the props object to be passed to the component
+  const props = {
+    isEnabled: true
+  }
+
+  // execute before every testcase
+  beforeEach('Reset the component to pristine state', function () {
+    // propsData is what to pass down for to the component
+    vm = new Constructor({ propsData: props })
+  })
+
+  it('should have data with name message', function () {
+    // mounting the component instance will make it render out the HTML elements
+    vm.$mount()
+
+    expect(vm.$data).to.have.property('message', 'Hello')
+  })
+})
+```
+* Example of a complete test case
 ```
 <template>
   <v-container>
@@ -43,7 +73,6 @@ export default {
 }
 </script>
 ```
-* Skeleton for each test case should look something similar to this 
 ```
 import Vue from 'vue'
 import sinon from 'sinon'
