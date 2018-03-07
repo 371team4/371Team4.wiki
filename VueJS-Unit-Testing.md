@@ -1,4 +1,6 @@
 VueJS testing
+* https://vuejs.org/v2/guide/unit-testing.html
+* https://blog.octo.com/en/tdd-with-vue-js/
 * You will need to import VueJS 
   * That is the only thing that will understand your component
   * For testing the store, you don't need to import Vue because you will be testing Javascript code
@@ -24,7 +26,16 @@ describe('TestComponent.vue', function () {
 
     const buttons = vm // the component instance 
                       .$el // the HTML element where this component *lives* 
-                      .querySelectorAll('button') // find all the `button` html elements within this component's HTML element
-    expect(buttons).to.have.lengthOf(1) // this the is the assertion, check that the length of the array is one
+                      .querySelectorAll('button') // find all the `button` elements within this component's HTML element
+    // this the is the assertion, check that the length of the array is one
+    expect(buttons).to.have.lengthOf(1)
   })
+
+  it('should have the button enabled', function () {
+    vm.$mount() // mounting the component instance will make render out the HTML elements  
+
+    // this the is the assertion, check that the length of the array is one
+    expect(vm.$data.isEnabled).to.be.true
+  })
+})
 ```
