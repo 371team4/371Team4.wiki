@@ -45,7 +45,8 @@ describe('TestComponent.vue', function () {
 
   // execute before every testcase
   beforeEach('Reset the component to pristine state', function () {
-    vm = new Constructor({ propsData: props }) // propsData is what to pass down for to the component
+    // propsData is what to pass down for to the component
+    vm = new Constructor({ propsData: props })
   })
 
   it('should have one button on the page', function () {
@@ -54,7 +55,7 @@ describe('TestComponent.vue', function () {
 
     const buttons = vm // the component instance
       .$el // the HTML element where this component *lives*
-      .querySelectorAll('button') // find all the `button` elements within this component's HTML element
+      .querySelectorAll('button') // find all `button` elements within component's HTML element
     // this the is the assertion, check that the length of the array is one
     expect(buttons).to.have.lengthOf(1)
   })
