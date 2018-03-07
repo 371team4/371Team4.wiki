@@ -51,7 +51,18 @@ describe('Array', function() {
   * Theses take a description and a callback 
   * Before/after can be executed *ONCE* before/after describe/it
   * BeforeEach/AfterEach can be executed before/after *EACH* describe/it
-*Some don’ts 
+
+## How can I speed my TDD testing
+* When you want to run a specific it/describe just do this
+```
+// only this suite will ran
+describe.only('', function () {})
+// only this test case will be ran
+it.only('', function () {})
+```
+* Never push that syntax to the repo 
+
+* Some don’ts 
   * Mocha recommends not using arrow functions, lambdas 
   * https://mochajs.org/#arrow-functions 
 
