@@ -62,7 +62,7 @@ it.only('', function () {})
 ```
 * Never push that syntax to the repo 
 
-* Some don’ts 
+### Some don’ts 
   * Mocha recommends not using arrow functions, lambdas 
   * https://mochajs.org/#arrow-functions 
 
