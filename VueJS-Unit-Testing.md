@@ -4,6 +4,7 @@ VueJS testing
 * You will need to import VueJS 
   * That is the only thing that will understand your component
   * For testing the store, you don't need to import Vue because you will be testing Javascript code
+* for testin
 * You will need to import the component under test 
 ```
 <template>
