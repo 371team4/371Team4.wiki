@@ -7,9 +7,11 @@ VueJS testing
 * You will need to import the component under test 
 ```
 <template>
-  <v-btn
-    :disabled="!isEnabled"
-    @click="fireEvent"/>
+  <container>
+    <v-btn
+      :disabled="!isEnabled"
+      @click="fireEvent"/>
+  </container>
 </template>
 
 <script>
@@ -60,19 +62,11 @@ describe('TestComponent.vue', function () {
     expect(buttons).to.have.lengthOf(1)
   })
 
-  it('should have the button enabled', function () {
-    // mounting the component instance will make it render out the HTML elements
-    vm.$mount()
-
-    // this the is the assertion, check that the length of the array is one
-    expect(vm.$data.isEnabled).to.equal(true)
-  })
-
   it('should have a clickable button', function () {
     // mounting the component instance will make it render out the HTML elements
     vm.$mount()
     // get the only button
-    const button = vm.querySelector('button')
+    const button = vm.$el.querySelector('button')
     // button should not be disabled
     expect(button.disabled).to.equal(false)
   })
@@ -84,7 +78,7 @@ describe('TestComponent.vue', function () {
     sinon.spy(vm, '$emit')
 
     // get the only button
-    const button = vm.querySelector('button')
+    const button = vm.$el.querySelector('button')
 
     // click the button to fire the event
     button.click()
